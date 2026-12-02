@@ -1,7 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System;
-using System.Collections.Generic;
 using System.Text;
 using AutoMapper;
 using ECommerce.Application.DTOs.Products;
@@ -11,7 +9,7 @@ namespace ECommerce.Application.Profiles
 {
     internal class ProductProfile : Profile
     {
-        protected ProductProfile()
+        public ProductProfile()
         {
             CreateMap<ProductBrand, BrandDTO>();
             CreateMap<ProductType, TypeDTO>();
