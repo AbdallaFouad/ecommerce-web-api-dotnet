@@ -3,6 +3,7 @@ using ECommerce.API.Extensions;
 using ECommerce.Application;
 using ECommerce.Infrastructure;
 using ECommerce.Infrastructure.DataSeeding;
+using System.Text.Json.Serialization;
 
 namespace ECommerce.API
 {
@@ -17,6 +18,10 @@ namespace ECommerce.API
             builder.Services.AddControllers();
             // Learn more about configuring OpenAPI at https://aka.ms/aspnet/openapi
             builder.Services.AddOpenApi();
+            // Describe numbers as plain integer/number in the OpenAPI document
+            // (the default "integer | string" type breaks Swagger UI inputs).
+            builder.Services.ConfigureHttpJsonOptions(options =>
+                options.SerializerOptions.NumberHandling = JsonNumberHandling.Strict);
 
             //
             //
