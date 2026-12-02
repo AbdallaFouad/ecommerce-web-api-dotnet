@@ -1,4 +1,6 @@
-﻿namespace ECommerce.Application.Common
+﻿using System.Text.Json.Serialization;
+
+namespace ECommerce.Application.Common
 {
     public sealed record Error(string Code, ErrorType ErrorType = ErrorType.Failure)
     {
@@ -13,6 +15,8 @@
 
     }
 
+
+    [JsonConverter(typeof(JsonStringEnumConverter))]
     public enum ErrorType
     {
         Failure,    
