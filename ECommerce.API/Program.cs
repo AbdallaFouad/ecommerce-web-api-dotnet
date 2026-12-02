@@ -1,5 +1,6 @@
 
 using ECommerce.API.Extensions;
+using ECommerce.Application;
 using ECommerce.Infrastructure;
 using ECommerce.Infrastructure.DataSeeding;
 
@@ -21,6 +22,7 @@ namespace ECommerce.API
             //
             //
             builder.Services.AddInfrastructureService(builder.Configuration);
+            builder.Services.AddApplicationServices();
 
             var app = builder.Build();
 
