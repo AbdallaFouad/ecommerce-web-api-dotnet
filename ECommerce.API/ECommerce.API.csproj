@@ -26,7 +26,6 @@
 
   <ItemGroup>
     <Folder Include="Files\images\" />
-    <Folder Include="Files\products\" />
   </ItemGroup>
 
 </Project>
