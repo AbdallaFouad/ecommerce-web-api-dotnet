@@ -24,4 +24,9 @@
     <Content Update="DataSeed\*.json" CopyToOutputDirectory="PreserveNewest" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="Files\images\" />
+    <Folder Include="Files\products\" />
+  </ItemGroup>
+
 </Project>

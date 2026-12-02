@@ -4,6 +4,8 @@ using ECommerce.Application;
 using ECommerce.Infrastructure;
 using ECommerce.Infrastructure.DataSeeding;
 using System.Text.Json.Serialization;
+using ECommerce.Application.Common;
+using Microsoft.Extensions.FileProviders;
 
 namespace ECommerce.API
 {
@@ -28,6 +30,7 @@ namespace ECommerce.API
             //
             builder.Services.AddInfrastructureService(builder.Configuration);
             builder.Services.AddApplicationServices();
+            builder.Services.Configure<UrlSettings>(builder.Configuration.GetSection("UrlSettings"));
 
             var app = builder.Build();
 
@@ -41,6 +44,14 @@ namespace ECommerce.API
                 app.MapOpenApi();
                 app.UseSwaggerUI(options => options.SwaggerEndpoint("/openapi/v1.json", "ECommerce API v1"));
             }
+
+            app.UseStaticFiles(new StaticFileOptions()
+            {
+                FileProvider = new PhysicalFileProvider(Path.Combine(builder.Environment.ContentRootPath, "Files")),
+                RequestPath = "/Files"
+            });
+
+
 
             app.UseHttpsRedirection();
 
