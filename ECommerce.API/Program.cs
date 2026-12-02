@@ -1,11 +1,13 @@
 
+using ECommerce.API.Extensions;
 using ECommerce.Infrastructure;
+using ECommerce.Infrastructure.DataSeeding;
 
 namespace ECommerce.API
 {
     public class Program
     {
-        public static void Main(string[] args)
+        public static async Task Main(string[] args)
         {
             var builder = WebApplication.CreateBuilder(args);
 
@@ -22,6 +24,10 @@ namespace ECommerce.API
 
             var app = builder.Build();
 
+
+            // Seed the database
+            await app.SeedAndMigrateAsync();
+
             // Configure the HTTP request pipeline.
             if (app.Environment.IsDevelopment())
             {
@@ -35,7 +41,7 @@ namespace ECommerce.API
 
             app.MapControllers();
 
-            app.Run();
+            await app.RunAsync();
         }
     }
 }

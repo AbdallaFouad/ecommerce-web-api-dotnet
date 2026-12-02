@@ -1,5 +1,6 @@
 ﻿using ECommerce.Domain.Contracts;
 using ECommerce.Infrastructure.Data;
+using ECommerce.Infrastructure.DataSeeding;
 using ECommerce.Infrastructure.Repositories;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
@@ -18,6 +19,7 @@ namespace ECommerce.Infrastructure
             {
                 options.UseSqlServer(configuration.GetConnectionString("DefaultConnectionString"));
             });
+            services.AddScoped<IDataSeeder, CatalogueDataSeeder>();
             services.AddScoped<IUnitOfWork, UnitOfWork>();
 
             return services;
