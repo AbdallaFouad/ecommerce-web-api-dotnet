@@ -2,7 +2,6 @@
 using ECommerce.API.Extensions;
 using ECommerce.Application;
 using ECommerce.Infrastructure;
-using ECommerce.Infrastructure.DataSeeding;
 using System.Text.Json.Serialization;
 using ECommerce.Application.Common;
 using Microsoft.Extensions.FileProviders;

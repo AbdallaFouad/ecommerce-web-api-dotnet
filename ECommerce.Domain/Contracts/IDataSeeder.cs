@@ -4,7 +4,7 @@ using System.Text;
 using System.Threading;
 using System.Threading.Tasks;
 
-namespace ECommerce.Infrastructure.DataSeeding
+namespace ECommerce.Domain.Contracts
 {
     public interface IDataSeeder
     {

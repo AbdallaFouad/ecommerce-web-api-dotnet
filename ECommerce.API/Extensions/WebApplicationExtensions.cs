@@ -1,4 +1,4 @@
-﻿using ECommerce.Infrastructure.DataSeeding;
+﻿using ECommerce.Domain.Contracts;
 using System.Runtime.CompilerServices;
 
 namespace ECommerce.API.Extensions

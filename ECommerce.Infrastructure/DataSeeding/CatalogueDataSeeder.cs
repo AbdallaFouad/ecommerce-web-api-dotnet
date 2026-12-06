@@ -1,4 +1,5 @@
-﻿using ECommerce.Domain.Entities.Common;
+﻿using ECommerce.Domain.Contracts;
+using ECommerce.Domain.Entities.Common;
 using ECommerce.Domain.Entities.Products;
 using ECommerce.Infrastructure.Data;
 using Microsoft.EntityFrameworkCore;
