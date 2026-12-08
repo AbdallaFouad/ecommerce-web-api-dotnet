@@ -9,5 +9,7 @@ namespace ECommerce.Domain.Contracts
     public interface ISpecification<TEntity, TKey> where TEntity : BaseEntity<TKey>
     {
         ICollection<Expression<Func<TEntity, object>>> IncludeExpressions { get; }
+
+        Expression<Func<TEntity, bool>>? Criteria { get; }
     }
 }

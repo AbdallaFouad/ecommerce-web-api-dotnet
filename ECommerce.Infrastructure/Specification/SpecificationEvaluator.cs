@@ -18,6 +18,11 @@ namespace ECommerce.Infrastructure.Specification
                 query = query.Include(includeExpression);
             }
 
+            if (spec.Criteria != null)
+            {
+                query = query.Where(spec.Criteria);
+            }
+
             return query;
         }
     }
