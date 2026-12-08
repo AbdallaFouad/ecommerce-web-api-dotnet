@@ -29,9 +29,10 @@ namespace ECommerce.Application.Services
             return Result<IReadOnlyList<BrandDTO>>.Ok(data);
         }
 
-        public async Task<Result<IReadOnlyList<ProductDTO>>> GetAllProductsAsync(CancellationToken ct)
+        public async Task<Result<IReadOnlyList<ProductDTO>>> GetAllProductsAsync(int? brandId, int? typeId, CancellationToken ct)
         {
-            var products = await _unitOfWork.GetRepository<Product, int>().GetAllAsync(new ProductWithTypeAndBrandSpecs(),ct);
+            var specs = new ProductWithTypeAndBrandSpecs(brandId, typeId);
+            var products = await _unitOfWork.GetRepository<Product, int>().GetAllAsync(specs,ct);
             var data = _mapper.Map<IReadOnlyList<ProductDTO>>(products);
             return Result<IReadOnlyList<ProductDTO>>.Ok(data);
         }
@@ -45,7 +46,8 @@ namespace ECommerce.Application.Services
 
         public async Task<Result<ProductDTO>> GetProductByIdAsync(int id, CancellationToken ct)
         {
-            var product = await _unitOfWork.GetRepository<Product, int>().GetByIdAsync(new ProductWithTypeAndBrandSpecs(id), ct);
+            var specs = new ProductWithTypeAndBrandSpecs(id);
+            var product = await _unitOfWork.GetRepository<Product, int>().GetByIdAsync(specs, ct);
             if (product is null)
             {
                 return Result<ProductDTO>.Fail(Error.NotFound("Product.NotFound",$"Product with ID {id} not found."));

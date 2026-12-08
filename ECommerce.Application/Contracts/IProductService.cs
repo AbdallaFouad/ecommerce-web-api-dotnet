@@ -11,7 +11,7 @@ namespace ECommerce.Application.Contracts
 
         Task<Result<ProductDTO>> GetProductByIdAsync(int id, CancellationToken ct);
 
-        Task<Result<IReadOnlyList<ProductDTO>>> GetAllProductsAsync(CancellationToken ct);
+        Task<Result<IReadOnlyList<ProductDTO>>> GetAllProductsAsync(int? brandId , int? typeId,CancellationToken ct);
         Task<Result<IReadOnlyList<BrandDTO>>> GetAllBrandsAsync(CancellationToken ct);
         Task<Result<IReadOnlyList<TypeDTO>>> GetAllTypesAsync(CancellationToken ct);
 

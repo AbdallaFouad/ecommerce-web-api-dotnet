@@ -8,7 +8,9 @@ namespace ECommerce.Application.Specifications
 {
     public class ProductWithTypeAndBrandSpecs : BaseSpecification<Product, int>
     {
-        public ProductWithTypeAndBrandSpecs() : base(null)
+        public ProductWithTypeAndBrandSpecs(int? brandId, int? typeId) 
+            : base( p => (!brandId.HasValue || p.BrandId == brandId.Value) 
+               && (!typeId.HasValue || p.TypeId == typeId.Value))
         {
             AddTypeAndBrand();
         }
