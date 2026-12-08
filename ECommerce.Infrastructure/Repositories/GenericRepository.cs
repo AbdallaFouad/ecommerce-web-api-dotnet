@@ -1,6 +1,7 @@
 ﻿using ECommerce.Domain.Contracts;
 using ECommerce.Domain.Entities.Common;
 using ECommerce.Infrastructure.Data;
+using ECommerce.Infrastructure.Specification;
 using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
@@ -15,6 +16,15 @@ namespace ECommerce.Infrastructure.Repositories
         public async Task<IReadOnlyList<TEntity>> GetAllAsync(CancellationToken ct = default)
         {
             return await dbContext.Set<TEntity>().AsNoTracking().ToListAsync(ct);
+        }
+
+        public async Task<IReadOnlyList<TEntity>> GetAllAsync(ISpecification<TEntity, TKey> specs, CancellationToken ct = default)
+        {
+            var query = SpecificationEvaluator.CreateQuery(dbContext.Set<TEntity>().AsQueryable(), specs);
+
+
+
+            return await query.AsNoTracking().ToListAsync(ct);
         }
 
         public async Task<TEntity?> GetByIdAsync(TKey id, CancellationToken ct = default)
@@ -36,5 +46,7 @@ namespace ECommerce.Infrastructure.Repositories
         {
             dbContext.Set<TEntity>().Update(entity);
         }
+
+        
     }
 }
