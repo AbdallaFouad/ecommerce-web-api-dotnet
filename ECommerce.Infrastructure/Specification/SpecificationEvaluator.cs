@@ -34,6 +34,11 @@ namespace ECommerce.Infrastructure.Specification
                 query = query.OrderByDescending(spec.OrderByDesc).ThenBy(e => e.Id);
             }
 
+            if (spec.IsPagingEnabled)
+            {
+                query = query.Skip(spec.Skip).Take(spec.Take);
+            }
+
             return query;
         }
     }

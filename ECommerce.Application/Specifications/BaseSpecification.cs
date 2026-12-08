@@ -28,13 +28,26 @@ namespace ECommerce.Application.Specifications
 
         public Expression<Func<TEntity, object>>? OrderByDesc { get; private set; }
 
-       protected void AddOrderBy(Expression<Func<TEntity, object>> orderByExpression)
+        public int Take { get; private set; }
+
+        public int Skip { get; private set; }
+
+        public bool IsPagingEnabled { get; private set; }
+
+        protected void AddOrderBy(Expression<Func<TEntity, object>> orderByExpression)
         {
             OrderBy = orderByExpression;
         }
         protected void AddOrderByDesc(Expression<Func<TEntity, object>> orderByDescExpression)
         {
             OrderByDesc = orderByDescExpression;
+        }
+
+        protected void ApplyPaging(int pageSize, int pageIndex)
+        {
+            Skip = (pageIndex - 1 )  * pageSize ;
+            Take = pageSize;
+            IsPagingEnabled = true;
         }
     }
 }
