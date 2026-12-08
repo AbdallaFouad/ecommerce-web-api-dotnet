@@ -18,12 +18,23 @@ namespace ECommerce.Application.Specifications
             IncludeExpressions.Add(includeExpression);
         }
 
-
-        public Expression<Func<TEntity, bool>>? Criteria { get; }
-
         protected BaseSpecification(Expression<Func<TEntity, bool>>? criteria)
         {
             Criteria = criteria;
+        }
+        public Expression<Func<TEntity, bool>>? Criteria { get; }
+
+        public Expression<Func<TEntity, object>>? OrderBy { get; private set; }
+
+        public Expression<Func<TEntity, object>>? OrderByDesc { get; private set; }
+
+       protected void AddOrderBy(Expression<Func<TEntity, object>> orderByExpression)
+        {
+            OrderBy = orderByExpression;
+        }
+        protected void AddOrderByDesc(Expression<Func<TEntity, object>> orderByDescExpression)
+        {
+            OrderByDesc = orderByDescExpression;
         }
     }
 }

@@ -16,6 +16,25 @@ namespace ECommerce.Application.Specifications
 
         {
             AddTypeAndBrand();
+            switch (queryParams.Sort)
+            {
+                case ProductSortingOptions.PriceAsc:
+                    AddOrderBy(p => p.Price);
+                    break;
+                case ProductSortingOptions.PriceDesc:
+                    AddOrderByDesc(p => p.Price);
+                    break;
+                case ProductSortingOptions.NameAsc:
+                    AddOrderBy(p => p.Name);
+                    break;
+                case ProductSortingOptions.NameDesc:
+                    AddOrderByDesc(p => p.Name);
+                    break;
+                case ProductSortingOptions.None:
+                default:
+                    AddOrderBy(p => p.Id);
+                    break;
+            }
         }
 
         public ProductWithTypeAndBrandSpecs(int id) : base(p => p.Id == id)

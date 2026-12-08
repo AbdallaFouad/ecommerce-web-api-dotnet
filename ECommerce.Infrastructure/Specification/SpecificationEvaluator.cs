@@ -23,6 +23,17 @@ namespace ECommerce.Infrastructure.Specification
                 query = query.Where(spec.Criteria);
             }
 
+            // Sort by Id as well, so rows with the same value (e.g. same price)
+            // always come back in the same order.
+            if (spec.OrderBy != null)
+            {
+                query = query.OrderBy(spec.OrderBy).ThenBy(e => e.Id);
+            }
+            else if (spec.OrderByDesc != null)
+            {
+                query = query.OrderByDescending(spec.OrderByDesc).ThenBy(e => e.Id);
+            }
+
             return query;
         }
     }
