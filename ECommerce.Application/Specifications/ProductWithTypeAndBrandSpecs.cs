@@ -1,4 +1,5 @@
-﻿using ECommerce.Domain.Entities.Products;
+﻿using ECommerce.Application.Common;
+using ECommerce.Domain.Entities.Products;
 using System;
 using System.Collections.Generic;
 using System.Linq.Expressions;
@@ -8,9 +9,11 @@ namespace ECommerce.Application.Specifications
 {
     public class ProductWithTypeAndBrandSpecs : BaseSpecification<Product, int>
     {
-        public ProductWithTypeAndBrandSpecs(int? brandId, int? typeId) 
-            : base( p => (!brandId.HasValue || p.BrandId == brandId.Value) 
-               && (!typeId.HasValue || p.TypeId == typeId.Value))
+        public ProductWithTypeAndBrandSpecs(ProductQueryParams queryParams) 
+            : base( p => (!queryParams.BrandId.HasValue || p.BrandId == queryParams.BrandId.Value) 
+               && (!queryParams.TypeId.HasValue || p.TypeId == queryParams.TypeId.Value)
+               && (string.IsNullOrWhiteSpace(queryParams.SearchValue) || p.Name.Contains(queryParams.SearchValue)))
+
         {
             AddTypeAndBrand();
         }

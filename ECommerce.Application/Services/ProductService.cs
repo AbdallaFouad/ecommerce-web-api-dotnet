@@ -29,9 +29,9 @@ namespace ECommerce.Application.Services
             return Result<IReadOnlyList<BrandDTO>>.Ok(data);
         }
 
-        public async Task<Result<IReadOnlyList<ProductDTO>>> GetAllProductsAsync(int? brandId, int? typeId, CancellationToken ct)
+        public async Task<Result<IReadOnlyList<ProductDTO>>> GetAllProductsAsync(ProductQueryParams queryParams, CancellationToken ct)
         {
-            var specs = new ProductWithTypeAndBrandSpecs(brandId, typeId);
+            var specs = new ProductWithTypeAndBrandSpecs(queryParams);
             var products = await _unitOfWork.GetRepository<Product, int>().GetAllAsync(specs,ct);
             var data = _mapper.Map<IReadOnlyList<ProductDTO>>(products);
             return Result<IReadOnlyList<ProductDTO>>.Ok(data);
