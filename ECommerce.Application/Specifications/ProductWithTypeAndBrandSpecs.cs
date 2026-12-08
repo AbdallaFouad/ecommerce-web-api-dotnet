@@ -9,11 +9,10 @@ namespace ECommerce.Application.Specifications
 {
     public class ProductWithTypeAndBrandSpecs : BaseSpecification<Product, int>
     {
-        public ProductWithTypeAndBrandSpecs(ProductQueryParams queryParams) 
-            : base( p => (!queryParams.BrandId.HasValue || p.BrandId == queryParams.BrandId.Value) 
+        public ProductWithTypeAndBrandSpecs(ProductQueryParams queryParams)
+            : base(p => (!queryParams.BrandId.HasValue || p.BrandId == queryParams.BrandId.Value)
                && (!queryParams.TypeId.HasValue || p.TypeId == queryParams.TypeId.Value)
                && (string.IsNullOrWhiteSpace(queryParams.SearchValue) || p.Name.Contains(queryParams.SearchValue)))
-
         {
             AddTypeAndBrand();
             switch (queryParams.Sort)

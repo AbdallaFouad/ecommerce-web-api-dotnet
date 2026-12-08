@@ -11,12 +11,16 @@ namespace ECommerce.Domain.Contracts
         void Update(TEntity entity);
         void Remove(TEntity entity);
 
+        #region GetByIdAsync
         Task<TEntity?> GetByIdAsync(TKey id, CancellationToken ct = default);
         Task<TEntity?> GetByIdAsync(ISpecification<TEntity, TKey> specs, CancellationToken ct = default);
+        #endregion
 
-
+        #region GetAllAsync
         Task<IReadOnlyList<TEntity>> GetAllAsync(CancellationToken ct = default);
         Task<IReadOnlyList<TEntity>> GetAllAsync(ISpecification<TEntity, TKey> specs, CancellationToken ct = default);
+        #endregion
 
+        Task<int> CountAsync(ISpecification<TEntity, TKey> specs, CancellationToken ct = default);
     }
 }
