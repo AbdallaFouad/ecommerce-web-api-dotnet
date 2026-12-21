@@ -23,6 +23,8 @@ namespace ECommerce.Infrastructure
             services.AddScoped<IDataSeeder, CatalogueDataSeeder>();
             services.AddScoped<IUnitOfWork, UnitOfWork>();
             services.AddScoped<IBasketRepository, BasketRepository>();
+            services.AddScoped<ICacheRepository, CacheRepository>();
+
             services.AddSingleton<IConnectionMultiplexer>(config =>
             {
                 return ConnectionMultiplexer.Connect(configuration.GetConnectionString("RedisConnectionString")!);
