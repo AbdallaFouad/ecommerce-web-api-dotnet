@@ -8,7 +8,7 @@ using System.Text;
 
 namespace ECommerce.Infrastructure.Identity.Data
 {
-    internal class StoreIdentityDbContext : IdentityDbContext<ApplicationUser>
+    public class StoreIdentityDbContext : IdentityDbContext<ApplicationUser>
     {
         public StoreIdentityDbContext(DbContextOptions<StoreIdentityDbContext> options) : base(options)
         {

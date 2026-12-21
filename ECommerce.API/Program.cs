@@ -33,7 +33,6 @@ namespace ECommerce.API
 
             var app = builder.Build();
 
-
             // Seed the database
             await app.SeedAndMigrateAsync();
 
@@ -50,12 +49,9 @@ namespace ECommerce.API
                 RequestPath = "/Files"
             });
 
-
-
             app.UseHttpsRedirection();
 
             app.UseAuthorization();
-
 
             app.MapControllers();
 

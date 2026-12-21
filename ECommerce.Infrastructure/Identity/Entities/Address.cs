@@ -4,7 +4,7 @@ using System.Text;
 
 namespace ECommerce.Infrastructure.Identity.Entities
 {
-    internal class Address
+    public class Address
     {
         public int Id { get; set; }
         public string City { get; set; } = default!;

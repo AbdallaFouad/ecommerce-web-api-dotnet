@@ -2,7 +2,9 @@
 using ECommerce.Infrastructure.Data;
 using ECommerce.Infrastructure.DataSeeding;
 using ECommerce.Infrastructure.Identity.Data;
+using ECommerce.Infrastructure.Identity.Entities;
 using ECommerce.Infrastructure.Repositories;
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
@@ -25,10 +27,16 @@ namespace ECommerce.Infrastructure
             {
                 options.UseSqlServer(configuration.GetConnectionString("IdentityConnectionString"));
             });
-            services.AddScoped<IDataSeeder, CatalogueDataSeeder>();
+            services.AddIdentityCore<ApplicationUser>()
+                .AddRoles<IdentityRole>()
+                .AddEntityFrameworkStores<StoreIdentityDbContext>();
+
             services.AddScoped<IUnitOfWork, UnitOfWork>();
             services.AddScoped<IBasketRepository, BasketRepository>();
             services.AddScoped<ICacheRepository, CacheRepository>();
+
+            services.AddKeyedScoped<IDataSeeder, CatalogueDataSeeder>("Catalogue");
+            services.AddKeyedScoped<IDataSeeder, IdentityDataSeeder>("Identity");
 
             services.AddSingleton<IConnectionMultiplexer>(config =>
             {

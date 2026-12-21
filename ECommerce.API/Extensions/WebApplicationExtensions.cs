@@ -9,8 +9,10 @@ namespace ECommerce.API.Extensions
         {
             using (var scope = app.Services.CreateScope())
             {
-                var seeder = scope.ServiceProvider.GetRequiredService<IDataSeeder>();
+                var seeder = scope.ServiceProvider.GetRequiredKeyedService<IDataSeeder>("Catalogue");
+                var identitySeeder = scope.ServiceProvider.GetRequiredKeyedService<IDataSeeder>("Identity");
                 await seeder.SeedDataAsync();
+                await identitySeeder.SeedDataAsync();
             }
             return app;
         }
