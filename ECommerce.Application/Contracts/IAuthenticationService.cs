@@ -1,0 +1,13 @@
+﻿using ECommerce.Application.Common;
+using ECommerce.Application.DTOs.Identity;
+using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace ECommerce.Application.Contracts
+{
+    public interface IAuthenticationService
+    {
+        Task<Result<UserDTO>> LoginAsync(LoginDTO loginDTO, CancellationToken ct);
+    }
+}

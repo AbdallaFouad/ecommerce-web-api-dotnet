@@ -1,0 +1,22 @@
+﻿using ECommerce.Application.Contracts;
+using ECommerce.Application.DTOs.Identity;
+using Microsoft.AspNetCore.Mvc;
+
+namespace ECommerce.API.Controllers
+{
+    public class AuthenticationController : ApiBaseController
+    {
+        private readonly IAuthenticationService _authenticationService;
+
+        public AuthenticationController(IAuthenticationService authenticationService)
+        {
+            _authenticationService = authenticationService;
+        }
+
+        [HttpPost("Login")]
+        public async Task<ActionResult<UserDTO>> Login(LoginDTO loginDTO, CancellationToken ct)
+        {
+            return ToActionResult(await _authenticationService.LoginAsync(loginDTO, ct));
+        }
+    }
+}
