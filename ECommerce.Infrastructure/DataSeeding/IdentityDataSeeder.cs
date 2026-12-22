@@ -40,15 +40,14 @@ namespace ECommerce.Infrastructure.DataSeeding
                     _logger.LogInformation("Identity migrations applied successfully.");
                 }
 
-                if (!await _roleManager.Roles.AnyAsync(ct))
+                foreach (var roleName in new[] { "SuperAdmin", "Admin" })
                 {
-                    foreach (var roleName in new[] { "SuperAdmin", "Admin" })
+                    if (await _roleManager.RoleExistsAsync(roleName)) continue;
+
+                    var roleRes = await _roleManager.CreateAsync(new IdentityRole(roleName));
+                    if (!roleRes.Succeeded)
                     {
-                        var roleRes = await _roleManager.CreateAsync(new IdentityRole(roleName));
-                        if (!roleRes.Succeeded)
-                        {
-                            _logger.LogError("Failed to create role {Role}: {Errors}", roleName, string.Join(", ", roleRes.Errors.Select(e => e.Description)));
-                        }
+                        _logger.LogError("Failed to create role {Role}: {Errors}", roleName, string.Join(", ", roleRes.Errors.Select(e => e.Description)));
                     }
                 }
 
