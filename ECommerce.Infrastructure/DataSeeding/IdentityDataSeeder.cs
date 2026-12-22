@@ -59,9 +59,7 @@ namespace ECommerce.Infrastructure.DataSeeding
                         DisplayName = "Super Admin",
                         UserName = "superadmin",
                         PhoneNumber = "123456",
-                        Email = "superadmin@example.com",
-                        FirstName = "Super",
-                        LastName = "Admin"
+                        Email = "superadmin@example.com"
                     };
                     var createRes = await _userManager.CreateAsync(superAdminUser, "P@ssw0rd!");
                     if (!createRes.Succeeded)
