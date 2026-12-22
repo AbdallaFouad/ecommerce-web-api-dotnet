@@ -56,6 +56,7 @@ namespace ECommerce.Infrastructure.DataSeeding
                 {
                     var superAdminUser = new ApplicationUser
                     {
+                        DisplayName = "Super Admin",
                         UserName = "superadmin",
                         PhoneNumber = "123456",
                         Email = "superadmin@example.com",
