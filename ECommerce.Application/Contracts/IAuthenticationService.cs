@@ -9,5 +9,6 @@ namespace ECommerce.Application.Contracts
     public interface IAuthenticationService
     {
         Task<Result<UserDTO>> LoginAsync(LoginDTO loginDTO, CancellationToken ct);
+        Task<Result<UserDTO>> RegisterAsync(RegisterDTO registerDTO, CancellationToken ct);
     }
 }

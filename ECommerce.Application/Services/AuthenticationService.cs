@@ -34,5 +34,22 @@ namespace ECommerce.Application.Services
                 Token = "Token"
             });
         }
+
+        public async Task<Result<UserDTO>> RegisterAsync(RegisterDTO registerDTO, CancellationToken ct)
+        {
+            var userResult = await _identityService.CreateUserAsync(registerDTO, ct);
+            if (!userResult.IsSuccess)
+            {
+                return Result<UserDTO>.Fail(userResult.Errors);
+            }
+
+            var user = userResult.Data;
+            return Result<UserDTO>.Ok(new UserDTO()
+            {
+                Email = user.Email,
+                DisplayName = user.DisplayName,
+                Token = "Token"
+            });
+        }
     }
 }
