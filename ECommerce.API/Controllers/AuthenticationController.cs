@@ -43,5 +43,26 @@ namespace ECommerce.API.Controllers
             var res = await _authenticationService.GetCurrentUserAsync(GetEmailFromToken(), ct);
             return ToActionResult(res);
         }
+
+
+        [HttpGet("address")]
+        [Authorize]
+        public async Task<ActionResult<AddressDTO>> GetCurrentUserAddress(CancellationToken ct)
+        {
+            var res = await _authenticationService.GetUserAddressAsync(GetEmailFromToken(), ct);
+            return ToActionResult(res);
+        }
+        
+        
+        [HttpPut("address")]
+        [Authorize]
+        public async Task<ActionResult<AddressDTO>> UpdateUserAddressAsync(AddressDTO addressDTO ,CancellationToken ct)
+        {
+            var result = await _authenticationService.UpsertUserAddressAsync(GetEmailFromToken(),addressDTO,ct);
+            return ToActionResult(result);
+        }
+    
+        
+       
     }
 }

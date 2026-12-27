@@ -3,6 +3,7 @@ using ECommerce.Application.Contracts;
 using ECommerce.Application.DTOs.Identity;
 using ECommerce.Infrastructure.Identity.Entities;
 using Microsoft.AspNetCore.Identity;
+using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -61,6 +62,25 @@ namespace ECommerce.Infrastructure.Services
             else return Result<IdentityUserResult>.Ok(new IdentityUserResult(user.Id, user.DisplayName, user.Email!, user.UserName!));
         }
 
+        public async Task<Result<AddressDTO>> GetUserAddressByEmailAsync(string email, CancellationToken ct = default)
+        {
+            var user = await _userManager.Users.Include(u => u.UserAddress).FirstOrDefaultAsync(u => u.Email == email, ct);
+            if (user?.UserAddress is null)
+            {
+                return Result<AddressDTO>.Fail(Error.NotFound("Address.NotFound", "Address not found."));
+            }
+            var userAddress = user.UserAddress;
+            return Result<AddressDTO>.Ok(new AddressDTO()
+            {
+                FirstName = userAddress.FirstName,
+                LastName = userAddress.LastName,
+                City = userAddress.City,
+                Street = userAddress.Street,
+                Country = userAddress.Country
+
+            });
+        }
+
         public async Task<Result<IReadOnlyList<string>>> GetUserRolesAsync(string email, CancellationToken ct = default)
         {
             var user = await _userManager.FindByEmailAsync(email);
@@ -70,6 +90,44 @@ namespace ECommerce.Infrastructure.Services
             }
             var roles = await _userManager.GetRolesAsync(user);
             return Result<IReadOnlyList<string>>.Ok(roles.ToList());
+        }
+
+        public async Task<Result<AddressDTO>> UpdateOrInsertAddressByEmailAsync(string email, AddressDTO addressDTO, CancellationToken ct = default)
+        {
+            var user = await _userManager.Users.Include(u => u.UserAddress).FirstOrDefaultAsync(u => u.Email == email, ct);
+            if (user is null)
+            {
+                return Result<AddressDTO>.Fail(Error.NotFound("User.NotFound", $"User with email {email} was not found."));
+            }
+            if (user.UserAddress is null)
+            {
+                user.UserAddress = new Address()
+                {
+                    FirstName = addressDTO.FirstName,
+                    LastName = addressDTO.LastName,
+                    City = addressDTO.City,
+                    Street = addressDTO.Street,
+                    Country = addressDTO.Country
+                };
+            }
+            else
+            {
+                user.UserAddress.FirstName = addressDTO.FirstName;
+                user.UserAddress.LastName = addressDTO.LastName;
+                user.UserAddress.City = addressDTO.City;
+                user.UserAddress.Street = addressDTO.Street;
+                user.UserAddress.Country = addressDTO.Country;
+            }
+
+            var result = await _userManager.UpdateAsync(user);
+            if (result.Succeeded) 
+            {
+                return Result<AddressDTO>.Ok(addressDTO);
+            }
+            else
+            {
+                return Result<AddressDTO>.Fail(Error.Failure("Address.UpdateFailed", string.Join(';', result.Errors.Select(e => e.Description))));
+            }
         }
     }
 }

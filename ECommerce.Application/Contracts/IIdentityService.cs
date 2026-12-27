@@ -14,5 +14,8 @@ namespace ECommerce.Application.Contracts
         Task<Result<IReadOnlyList<string>>> GetUserRolesAsync(string email , CancellationToken ct= default);
 
         Task<Result<bool>> EmailExistsAsync(string email, CancellationToken ct = default);
+        Task<Result<AddressDTO>> GetUserAddressByEmailAsync(string email, CancellationToken ct = default);
+
+        Task<Result<AddressDTO>> UpdateOrInsertAddressByEmailAsync(string email,AddressDTO addressDTO ,CancellationToken ct = default);
     }
 }

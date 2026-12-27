@@ -40,6 +40,11 @@ namespace ECommerce.Application.Services
             });
         }
 
+        public async Task<Result<AddressDTO>> GetUserAddressAsync(string email , CancellationToken ct=default)
+        {
+            return await _identityService.GetUserAddressByEmailAsync(email, ct);
+        }
+
         public async Task<Result<UserDTO>> LoginAsync(LoginDTO loginDTO, CancellationToken ct)
         {
             var invalidCredentials = Error.InvalidCredentials("Auth.InvalidCredentials", "Invalid email or password.");
@@ -85,6 +90,11 @@ namespace ECommerce.Application.Services
                 DisplayName = user.DisplayName,
                 Token = token
             });
+        }
+
+        public async Task<Result<AddressDTO>> UpsertUserAddressAsync(string email, AddressDTO addressDTO, CancellationToken ct = default)
+        {
+            return await _identityService.UpdateOrInsertAddressByEmailAsync(email, addressDTO,ct);
         }
     }
 }
