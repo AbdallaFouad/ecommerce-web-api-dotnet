@@ -12,5 +12,7 @@ namespace ECommerce.Application.Contracts
         Task<Result<bool>> CheckPasswordAsync(string email, string password, CancellationToken ct = default);
         Task<Result<IdentityUserResult>> CreateUserAsync(RegisterDTO registerDTO, CancellationToken ct = default);
         Task<Result<IReadOnlyList<string>>> GetUserRolesAsync(string email , CancellationToken ct= default);
+
+        Task<Result<bool>> EmailExistsAsync(string email, CancellationToken ct = default);
     }
 }

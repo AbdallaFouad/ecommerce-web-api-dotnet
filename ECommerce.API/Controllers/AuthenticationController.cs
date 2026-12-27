@@ -1,6 +1,7 @@
 ﻿using ECommerce.Application.Contracts;
 using ECommerce.Application.DTOs.Identity;
 using Microsoft.AspNetCore.Mvc;
+using System.ComponentModel.DataAnnotations;
 
 namespace ECommerce.API.Controllers
 {
@@ -23,6 +24,13 @@ namespace ECommerce.API.Controllers
         public async Task<ActionResult<UserDTO>> Register(RegisterDTO registerDTO, CancellationToken ct)
         {
             return ToActionResult(await _authenticationService.RegisterAsync(registerDTO, ct));
+        }
+
+        [HttpGet("mailExists")]
+        public async Task<ActionResult<bool>> CheckEmail([FromQuery, EmailAddress] string email, CancellationToken ct)
+        {
+            var res = await _authenticationService.CheckEmailExistsAsync(email , ct);
+            return ToActionResult(res);
         }
     }
 }

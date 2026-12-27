@@ -18,6 +18,11 @@ namespace ECommerce.Application.Services
             _tokenService = tokenService;
         }
 
+        public async Task<Result<bool>> CheckEmailExistsAsync(string email, CancellationToken ct = default)
+        {
+            return await _identityService.EmailExistsAsync(email,ct);
+        }
+
         public async Task<Result<UserDTO>> LoginAsync(LoginDTO loginDTO, CancellationToken ct)
         {
             var invalidCredentials = Error.InvalidCredentials("Auth.InvalidCredentials", "Invalid email or password.");

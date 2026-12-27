@@ -46,6 +46,11 @@ namespace ECommerce.Infrastructure.Services
             return Result<IdentityUserResult>.Ok(new IdentityUserResult(user.Id, user.DisplayName, user.Email!, user.UserName!));
         }
 
+        public async Task<Result<bool>> EmailExistsAsync(string email, CancellationToken ct = default)
+        {
+            return Result<bool>.Ok(await _userManager.FindByEmailAsync(email) is not null);
+        }
+
         public async Task<Result<IdentityUserResult>> FindUserByEmailAsync(string email, CancellationToken ct = default)
         {
             var user = await _userManager.FindByEmailAsync(email);
