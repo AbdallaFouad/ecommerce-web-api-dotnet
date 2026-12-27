@@ -1,7 +1,9 @@
 ﻿using ECommerce.Application.Contracts;
 using ECommerce.Application.DTOs.Identity;
+using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.ComponentModel.DataAnnotations;
+using System.Security.Claims;
 
 namespace ECommerce.API.Controllers
 {
@@ -30,6 +32,16 @@ namespace ECommerce.API.Controllers
         public async Task<ActionResult<bool>> CheckEmail([FromQuery, EmailAddress] string email, CancellationToken ct)
         {
             var res = await _authenticationService.CheckEmailExistsAsync(email , ct);
+            return ToActionResult(res);
+        }
+
+
+        [HttpGet("currentUser")]
+        [Authorize]
+        public async Task<ActionResult<UserDTO>> GetCurrentUser(CancellationToken ct)
+        {
+            var email = User.FindFirstValue(ClaimTypes.Email) ?? throw new UnauthorizedAccessException("No email Claim found");
+            var res = await _authenticationService.GetCurrentUserAsync(email, ct);
             return ToActionResult(res);
         }
     }

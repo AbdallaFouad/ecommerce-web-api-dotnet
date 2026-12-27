@@ -23,6 +23,23 @@ namespace ECommerce.Application.Services
             return await _identityService.EmailExistsAsync(email,ct);
         }
 
+        public async Task<Result<UserDTO>> GetCurrentUserAsync(string email, CancellationToken ct = default)
+        {
+            var userRes = await _identityService.FindUserByEmailAsync(email, ct);
+            if (!userRes.IsSuccess) return Result<UserDTO>.Fail(userRes.Errors);
+            var user = userRes.Data;
+            var roleResult = await _identityService.GetUserRolesAsync(user.Email, ct);
+            if (!roleResult.IsSuccess) return Result<UserDTO>.Fail(roleResult.Errors);
+            var roles = roleResult.Data;
+            var token = _tokenService.CreateToken(user.Id, user.Email, user.Username, roles);
+            return Result<UserDTO>.Ok(new UserDTO()
+            {
+                Email = email,
+                DisplayName = user.DisplayName,
+                Token = token
+            });
+        }
+
         public async Task<Result<UserDTO>> LoginAsync(LoginDTO loginDTO, CancellationToken ct)
         {
             var invalidCredentials = Error.InvalidCredentials("Auth.InvalidCredentials", "Invalid email or password.");
