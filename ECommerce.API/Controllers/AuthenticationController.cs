@@ -40,8 +40,7 @@ namespace ECommerce.API.Controllers
         [Authorize]
         public async Task<ActionResult<UserDTO>> GetCurrentUser(CancellationToken ct)
         {
-            var email = User.FindFirstValue(ClaimTypes.Email) ?? throw new UnauthorizedAccessException("No email Claim found");
-            var res = await _authenticationService.GetCurrentUserAsync(email, ct);
+            var res = await _authenticationService.GetCurrentUserAsync(GetEmailFromToken(), ct);
             return ToActionResult(res);
         }
     }
