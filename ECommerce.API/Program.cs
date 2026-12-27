@@ -5,6 +5,7 @@ using ECommerce.Infrastructure;
 using System.Text.Json.Serialization;
 using ECommerce.Application.Common;
 using Microsoft.Extensions.FileProviders;
+using ECommerce.Infrastructure.Services;
 
 namespace ECommerce.API
 {
@@ -30,6 +31,8 @@ namespace ECommerce.API
             builder.Services.AddInfrastructureService(builder.Configuration);
             builder.Services.AddApplicationServices();
             builder.Services.Configure<UrlSettings>(builder.Configuration.GetSection("UrlSettings"));
+            builder.Services.Configure<JWTSettings>(builder.Configuration.GetSection("JWT"));
+
 
             var app = builder.Build();
 

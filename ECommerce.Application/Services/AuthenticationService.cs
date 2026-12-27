@@ -10,15 +10,16 @@ namespace ECommerce.Application.Services
     internal class AuthenticationService : IAuthenticationService
     {
         private readonly IIdentityService _identityService;
+        private readonly ITokenService _tokenService;
 
-        public AuthenticationService(IIdentityService identityService)
+        public AuthenticationService(IIdentityService identityService, ITokenService tokenService)
         {
             _identityService = identityService;
+            _tokenService = tokenService;
         }
 
         public async Task<Result<UserDTO>> LoginAsync(LoginDTO loginDTO, CancellationToken ct)
         {
-            // Same error for an unknown email and a wrong password, so login does not reveal which emails exist.
             var invalidCredentials = Error.InvalidCredentials("Auth.InvalidCredentials", "Invalid email or password.");
 
             var userRes = await _identityService.FindUserByEmailAsync(loginDTO.Email, ct);
@@ -27,11 +28,19 @@ namespace ECommerce.Application.Services
             var passwordRes = await _identityService.CheckPasswordAsync(loginDTO.Email, loginDTO.Password, ct);
             if (!passwordRes.IsSuccess || !passwordRes.Data) return Result<UserDTO>.Fail(invalidCredentials);
 
+            var user = userRes.Data;
+            var roleResult = await _identityService.GetUserRolesAsync(user.Email, ct);
+            if (!roleResult.IsSuccess) return Result<UserDTO>.Fail(invalidCredentials);
+            var roles = roleResult.Data;
+            var token = _tokenService.CreateToken(user.Id, user.Email, user.Username, roles);
+
+
+
             return Result<UserDTO>.Ok(new UserDTO()
             {
                 Email = userRes.Data.Email,
                 DisplayName = userRes.Data.DisplayName,
-                Token = "Token"
+                Token = token
             });
         }
 
@@ -44,11 +53,15 @@ namespace ECommerce.Application.Services
             }
 
             var user = userResult.Data;
+            var roleResult = await _identityService.GetUserRolesAsync(user.Email, ct);
+            if (!roleResult.IsSuccess) return Result<UserDTO>.Fail(roleResult.Errors);
+            var roles = roleResult.Data;
+            var token = _tokenService.CreateToken(user.Id, user.Email, user.Username, roles);
             return Result<UserDTO>.Ok(new UserDTO()
             {
                 Email = user.Email,
                 DisplayName = user.DisplayName,
-                Token = "Token"
+                Token = token
             });
         }
     }
